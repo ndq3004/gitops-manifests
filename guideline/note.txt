@@ -1,0 +1,46 @@
+Created your project description in README.md with a full senior-level, step-by-step practice plan for:
+
+Azure architecture with AKS, Azure SQL, Redis in AKS, ArgoCD, GitHub Actions
+HA requirements including PDB, multi-AZ, probes, HPA, anti-affinity
+Separate repositories for IaC and .NET API (plus optional GitOps repo)
+Dual IaC implementation tracks: Terraform and Bicep in separate folders
+A platform flag concept to choose Terraform vs Bicep during deployment
+CI/CD workflow topology, security controls, DR/SRE drills, and interview demo points
+If you want, I can next generate:
+
+a concrete folder scaffold for the 3 repos,
+sample GitHub Actions workflows (ci.yml, iac-plan-apply.yml), and
+starter AKS manifests for API + Redis + PDB.
+
+
+Ansible
+infra-iac (primary)
+Best place for Ansible.
+Use it for VM/bootstrap tasks, AKS post-provision configuration, OS/package setup, secret wiring, and operational runbooks.
+Common pattern: Terraform/Bicep creates resources, Ansible configures what comes after provisioning.
+helm-charts (secondary)
+Use Ansible to run Helm automation from control nodes/CI:
+helm lint
+helm template checks
+helm upgrade/install orchestration per environment
+Helpful for release orchestration, though GitOps often reduces need for direct Helm apply.
+gitops-manifests (secondary)
+Use Ansible for GitOps repo automation:
+bump image tags
+promote dev to stg/prd via PR automation
+policy/validation checks before merge
+Good for workflow automation around manifests, not usually for cluster provisioning.
+dotnet-api (optional/minimal)
+
+
+subscription: e4fc6826-e464-4087-875c-440c823f5b03
+appid 2ccccf36-6187-4408-bde7-9f035c4bcb86
+tenantid: 272a2121-00d6-4029-874b-823000fabb63
+
+# For dev
+az group create --name rg-gitops-dev-state-weu --location westeurope
+az storage account create --resource-group rg-gitops-dev-state-weu --name stgitopsdevstateweu --sku Standard_LRS --kind StorageV2
+az storage container create --account-name stgitopsdevstateweu --name tfstate
+
+# For stg (update backend-stg.hcl with these names)
+# For prd (update backend-prd.hcl with these names)
